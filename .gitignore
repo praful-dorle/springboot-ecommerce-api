@@ -1,0 +1,58 @@
+# ======================
+# Maven
+# ======================
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# ======================
+# IDE Files
+# ======================
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+
+# STS / Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/nb-gradle/
+build/
+
+# ======================
+# Logs
+# ======================
+*.log
+
+# ======================
+# Compiled files
+# ======================
+*.class
+
+# ======================
+# Packaged artifacts
+# ======================
+*.jar
+*.war
+
+# ======================
+# OS generated files
+# ======================
+.DS_Store
+Thumbs.db
+
+# ======================
+# Environment variables
+# ======================
+.env
