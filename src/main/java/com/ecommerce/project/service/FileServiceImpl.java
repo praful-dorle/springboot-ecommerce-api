@@ -18,14 +18,17 @@ public class FileServiceImpl implements FileService {
 
         //Generate a unique file name
         String randomId = UUID.randomUUID().toString();
+
         //mat.jpg --> 1234 --> 1234.jpg
-        String fileName = randomId.concat(originalFileName.substring(originalFileName.lastIndexOf('.')));
+        String extension = originalFileName.substring(originalFileName.lastIndexOf('.'));
+        String fileName = randomId + extension;
+
         String filePath = path + File.separator + fileName;
 
         //Check if path exist and create
         File folder = new File(path);
         if (!folder.exists())
-            folder.mkdir();
+            folder.mkdirs();
 
         //Upload to server
         Files.copy(file.getInputStream(), Paths.get(filePath));

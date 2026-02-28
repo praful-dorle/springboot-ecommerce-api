@@ -170,6 +170,11 @@ public class ProductServiceImpl implements ProductService {
 
        ProductResponse productResponse = new ProductResponse();
        productResponse.setContent(productDTOS);
+       productResponse.setPageNumber(pageProducts.getNumber());
+       productResponse.setPageSize(pageProducts.getSize());
+       productResponse.setTotalElements(pageProducts.getTotalElements());
+       productResponse.setTotalPages(pageProducts.getTotalPages());
+       productResponse.setLastPage(pageProducts.isLast());
        return productResponse;
     }
 
@@ -186,9 +191,12 @@ public class ProductServiceImpl implements ProductService {
         productFromDb.setProductName(product.getProductName());
         productFromDb.setDescription(product.getDescription());
         productFromDb.setQuantity(product.getQuantity());
+        productFromDb.setPrice(product.getPrice());
         productFromDb.setDiscount(product.getDiscount());
-        product.setPrice(product.getPrice());
-        product.setSpecialPrice(product.getSpecialPrice());
+        // Discount calculation
+        Double specialPrice = product.getPrice() -
+                ((product.getDiscount() * 0.01) * product.getPrice());
+        productFromDb.setSpecialPrice(specialPrice);
 
         // Persist update
         Product savedProduct = productRepository.save(productFromDb);
